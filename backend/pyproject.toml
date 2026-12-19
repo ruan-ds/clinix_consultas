@@ -2,7 +2,7 @@
 name = "clinix-backend"
 version = "0.1.0"
 description = "Clinix BPO - Sistema de Agendamento"
-authors = ["Seu Nome <seu@email.com>"]
+authors = ["Clinix Contributors"]
 readme = "README.md"
 package-mode = true
 packages = [
