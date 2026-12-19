@@ -18,19 +18,21 @@ Em desenvolvimento
 ## Demo
 
 O protótipo de interface está disponível no Figma:
-**Acessar protótipo no Figma →** (https://www.figma.com/site/l3HKqgjDUaQutbjHsKcy7B/Clinix?node-id=0-1&t=a90QyX7mZNNS0r0D-1)
-
-> **Deploy planejado: AWS** — API e interface estarão disponíveis publicamente em versão futura.
+[Acessar protótipo no Figma](https://www.figma.com/site/l3HKqgjDUaQutbjHsKcy7B/Clinix?node-id=0-1&t=a90QyX7mZNNS0r0D-1)
 
 ---
 
-## Funcionalidades principais
+## Funcionalidades disponíveis na API
 
-- API REST para cadastro/gestão de clínicas, usuários e agendamentos.
-- Fluxo básico de agendamento (solicitar, confirmar, reagendar, cancelar, registrar falta).
-- Estrutura multi-clínica (isolamento lógico por contratante).
-- RBAC aplicado no **backend** (permissões por papel).
-- Banco relacional com **PostgreSQL** e **migrations com Alembic**.
+- **Pacientes** podem [criar uma conta](backend/app/api/public/registration.py), [fazer login](backend/app/api/public/login.py), [consultar clínicas, marcar consultas e acessar o histórico de agendamentos](backend/app/api/public/patient.py).
+- **Profissionais de saúde** podem [consultar a agenda, atualizar o status de consultas e acessar prontuários](backend/app/api/clinical/clinical.py).
+- **Equipe Clinix** pode [cadastrar clínicas](backend/app/api/clinix/clinic.py).
+
+A lista descreve as rotas do backend. Para consultar os parâmetros e as respostas de cada operação, inicie a API e abra a [documentação interativa](http://localhost:8000/docs).
+
+## Próximas etapas
+
+A publicação da API e da interface na AWS está planejada. Por enquanto, o link de demonstração acima leva ao protótipo no Figma.
 
 ---
 
@@ -48,7 +50,7 @@ O protótipo de interface está disponível no Figma:
 ### Backend
 
 ```bash
-docker compose up
+docker compose up -d
 cd backend
 poetry install
 poetry run alembic upgrade head
